@@ -1,0 +1,24 @@
+body { font-family: 'Segoe UI', sans-serif; text-align: center; background-color: #f9f9f9; margin: 0; padding-bottom: 50px; }
+header { background-color: #ff4757; color: white; padding: 30px; }
+h1 { margin: 0; font-size: 2em; }
+.menu, .order-section { padding: 20px; }
+
+.menu-item { display: flex; justify-content: space-between; align-items: center; background: white; margin: 10px auto; padding: 15px; width: 90%; max-width: 450px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.menu-item input { width: 50px; padding: 5px; text-align: center; }
+.menu-item select { padding: 5px; border-radius: 5px; border: 1px solid #ddd; }
+
+.bill-box { background: #fff3f3; padding: 10px; border-radius: 10px; margin: 20px auto; width: 90%; max-width: 450px; border: 2px dashed #ff4757; }
+
+/* Form Styling */
+.order-section form { display: flex; flex-direction: column; width: 90%; max-width: 450px; margin: auto; }
+input { padding: 15px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; }
+button { padding: 15px; background-color: #25d366; color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+button:hover { background-color: #128c7e; }
+
+/* ... baki code waisa hi rahega, bas ye add karein ... */
+
+.bill-section { width: 90%; max-width: 450px; margin: 20px auto; }
+.receipt-box { background: #fff; padding: 20px; border-radius: 10px; border: 2px dashed #ff4757; text-align: left; }
+.receipt-box table { width: 100%; border-collapse: collapse; }
+.receipt-box td { padding: 5px 0; }
+.receipt-box hr { border: 0; border-top: 1px dashed #ccc; margin: 10px 0; }

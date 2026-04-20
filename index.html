@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fast Food Ordering System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>[Shop Ka Naam]</h1>
+        <p>Order Receipt</p>
+    </header>
+
+    <section class="menu">
+        <h2>Menu Card</h2>
+        
+        <div class="menu-item">
+            <span>Zinger Burger (350 PKR)</span>
+            <input type="number" id="zingerQty" value="0" min="0" oninput="updateBill()" placeholder="Qty">
+        </div>
+        
+        <div class="menu-item">
+            <span>Pizza (Small: 600, Med: 1000, Large: 1500)</span>
+            <input type="number" id="pizzaQty" value="0" min="0" oninput="updateBill()" placeholder="Qty">
+            <select id="pizzaSize" onchange="updateBill()">
+                <option value="Small">Small</option>
+                <option value="Medium">Medium</option>
+                <option value="Large">Large</option>
+            </select>
+        </div>
+
+        <div class="menu-item">
+            <span>Cold Drink (100 PKR)</span>
+            <input type="number" id="drinkQty" value="0" min="0" oninput="updateBill()" placeholder="Qty">
+        </div>
+    </section>
+
+    <section class="bill-section">
+        <h3>Bill Preview</h3>
+        <div id="receipt" class="receipt-box">
+            <p>Koi item select nahi kiya...</p>
+        </div>
+    </section>
+
+    <section class="order-section">
+        <h2>Customer Details</h2>
+        <form id="orderForm">
+            <input type="text" id="name" placeholder="Aapka Naam" required>
+            <input type="tel" id="phone" placeholder="Contact Number" required>
+            <input type="text" id="address" placeholder="Delivery Address" required>
+            <button type="button" onclick="sendOrder()">Order WhatsApp Par Bhejen</button>
+        </form>
+    </section>
+
+    <script>
+        function updateBill() {
+            let zingerPrice = 350;
+            let drinkPrice = 100;
+            let pizzaPrices = { "Small": 600, "Medium": 1000, "Large": 1500 };
+
+            let zingerQty = parseInt(document.getElementById('zingerQty').value) || 0;
+            let pizzaQty = parseInt(document.getElementById('pizzaQty').value) || 0;
+            let drinkQty = parseInt(document.getElementById('drinkQty').value) || 0;
+            let pizzaSize = document.getElementById('pizzaSize').value;
+
+            let html = "<table style='width:100%'>";
+            let total = 0;
+
+            if(zingerQty > 0) { 
+                html += `<tr><td>Zinger x${zingerQty}</td><td>${zingerQty * zingerPrice} PKR</td></tr>`;
+                total += (zingerQty * zingerPrice);
+            }
+            if(pizzaQty > 0) { 
+                let sub = pizzaQty * pizzaPrices[pizzaSize];
+                html += `<tr><td>Pizza (${pizzaSize}) x${pizzaQty}</td><td>${sub} PKR</td></tr>`;
+                total += sub;
+            }
+            if(drinkQty > 0) { 
+                html += `<tr><td>Drink x${drinkQty}</td><td>${drinkQty * drinkPrice} PKR</td></tr>`;
+                total += (drinkQty * drinkPrice);
+            }
+
+            html += `</table><hr><p><strong>Total: ${total} PKR</strong></p>`;
+            
+            if(total === 0) html = "<p>Koi item select nahi kiya...</p>";
+            document.getElementById('receipt').innerHTML = html;
+            return total;
+        }
+
+        function sendOrder() {
+            let phoneNumber = "923336953714"; // Apna Number dalen
+            let name = document.getElementById('name').value;
+            let phone = document.getElementById('phone').value;
+            let address = document.getElementById('address').value;
+            let total = updateBill();
+
+            if(name == "" || phone == "" || address == "" || total == 0) {
+                alert("Please details aur items check karein!");
+                return;
+            }
+
+            let message = `*Naya Order Received!*\n\n*Customer Details:*\nName: ${name}\nPhone: ${phone}\nAddress: ${address}\n\n*Order List:*\n`;
+            
+            // Items add karein
+            if(document.getElementById('zingerQty').value > 0) message += `Zinger: ${document.getElementById('zingerQty').value}\n`;
+            if(document.getElementById('pizzaQty').value > 0) message += `Pizza (${document.getElementById('pizzaSize').value}): ${document.getElementById('pizzaQty').value}\n`;
+            if(document.getElementById('drinkQty').value > 0) message += `Drink: ${document.getElementById('drinkQty').value}\n`;
+            
+            message += `\n*Total Bill: ${total} PKR*`;
+
+            window.open("https://wa.me/" + phoneNumber + "?text=" + encodeURIComponent(message), '_blank');
+        }
+    </script>
+</body>
+</html>
